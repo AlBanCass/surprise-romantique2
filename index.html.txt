@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: white;
+  transition: background 0.5s ease;
+}
+
+.container {
+  margin-top: 200px;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px;
+}
+
+#yesBtn {
+  background-color: green;
+  color: #1BE050;
+  transform: scale(0);
+  opacity: 0;
+}
+
+#noBtn {
+  background-color: #D10000;
+  color: #FF0000;
+}
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  background: black;
+  overflow: hidden;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🌹 Acceptez-vous d'être ma valentine ? 🌹</h1>
+  <button id="yesBtn">Oui</button>
+  <button id="noBtn">Non</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+let scaleYes = 0;
+let scaleNo = 1.5;
+let darkness = 255;
+
+noBtn.style.transform = `scale(${scaleNo})`;
+
+noBtn.addEventListener("mouseover", () => {
+  // Rétrécit le NON
+  scaleNo -= 0.2;
+  if (scaleNo < 0.0) scaleNo = 0.0;
+  noBtn.style.transform = `scale(${scaleNo})`;
+  
+  // Fait apparaître le OUI progressivement
+  scaleYes += 0.5;
+  if (scaleYes > 20) scaleYes = 20;
+  yesBtn.style.transform = `scale(${scaleYes})`;
+  yesBtn.style.opacity = scaleYes;
+  
+  // Fond s'assombrit
+  darkness -= 50;
+  if (darkness < 0) darkness = 0;
+  document.body.style.background = `rgb(${darkness},${darkness},${darkness})`;
+});
+
+yesBtn.addEventListener("click", () => {
+  startTikTokMiniGame();
+});
+
+function startTikTokMiniGame() {
+  document.body.innerHTML = `
+    <h1 style="color:white; background:black; padding:20px;">Attrape le ❤️ Vite !!</h1>
+    <div id="gameArea"></div>
+  `;
+
+  const gameArea = document.getElementById("gameArea");
+
+  const heart = document.createElement("div");
+  heart.textContent = "❤️";
+  heart.style.position = "absolute";
+  heart.style.fontSize = "60px";
+  heart.style.cursor = "pointer";
+  gameArea.appendChild(heart);
+
+  // Bouger le cœur toutes les 0,5s
+  const moveHeart = setInterval(() => {
+    const x = Math.random() * (gameArea.clientWidth - 60);
+    const y = Math.random() * (gameArea.clientHeight - 60);
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+  }, 500);
+
+  // Clic sur le cœur = victoire
+  heart.addEventListener("click", () => {
+    clearInterval(moveHeart);
+    document.body.innerHTML = `
+      <div style="
+        background:black;
+        color:#ff4d6d;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+      ">
+        <h1 style="font-size:60px;">Félicitations ❤️</h1>
+        <p style="font-size:30px;">Tu es officiellement ma Valentine 😌</p>
+      </div>
+    `;
+  });
+
+  // Clic ailleurs = petit effet sadique
+  gameArea.addEventListener("click", (e) => {
+    if (e.target !== heart) {
+      gameArea.style.backgroundColor = "darkred";
+      setTimeout(() => {
+        gameArea.style.backgroundColor = "black";
+      }, 150);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
